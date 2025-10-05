@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidebar Toggle</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* زرار التبديل */
+    .toggle-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 15px;
+      background: #333;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      z-index: 999;
+    }
+
+    /* الشريط الجانبي */
+    .sidebar {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 50%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar a {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      background: #333;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .sidebar a i {
+      font-size: 20px;
+      min-width: 20px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .sidebar a span {
+      position: absolute;
+      white-space: nowrap;
+      opacity: 0;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    /* الوضع العادي: الكلام على اليمين والتوسيع لليمين */
+    .sidebar:not(.reverse) a {
+      justify-content: flex-start;
+      padding-left: 15px;
+    }
+    .sidebar:not(.reverse) a span {
+      left: 60px;
+    }
+    .sidebar:not(.reverse) a:hover {
+      width: 180px;
+    }
+    .sidebar:not(.reverse) a:hover span {
+      opacity: 1;
+    }
+
+    /* الوضع المقلوب: الكلام على الشمال والتوسيع للشمال */
+    .sidebar.reverse a {
+      justify-content: flex-end;
+      padding-right: 15px;
+    }
+    .sidebar.reverse a span {
+      right: 60px;
+    }
+    .sidebar.reverse a:hover {
+      width: 180px;
+      transform: translateX(-130px); /* يخلي التوسيع من الشمال */
+    }
+    .sidebar.reverse a:hover span {
+      opacity: 1;
+    }
+
+    /* ألوان */
+    .facebook { background: #3b5998 !important; }
+    .twitter { background: #1da1f2 !important; }
+    .instagram { background: #e1306c !important; }
+    .linkedin { background: #0077b5 !important; }
+    .youtube { background: #ff0000 !important; }
+  </style>
+</head>
+<body>
+ 
+  <!-- زرار التبديل -->
+  <button class="toggle-btn" onclick="toggleLabels()">Toggle English/Arabic</button>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <a href="#" class="facebook"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
+    <a href="#" class="twitter"><i class="fab fa-twitter"></i><span>Twitter</span></a>
+    <a href="#" class="instagram"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+    <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a>
+    <a href="#" class="youtube"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+  </div>
+
+  <script>
+    function toggleLabels() {
+      document.getElementById("sidebar").classList.toggle("reverse");
+    }
+  </script>
+
+</body>
+</html>
